@@ -1,0 +1,27 @@
+name: API CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/api/**'
+      - 'libs/**'
+      - '.github/workflows/api.yml'
+  pull_request:
+    paths:
+      - 'services/api/**'
+      - 'libs/**'
+      - '.github/workflows/api.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Test api
+        run: |
+          cd services/api
+          python -c "from main import handler; assert handler() == 'api ok'"

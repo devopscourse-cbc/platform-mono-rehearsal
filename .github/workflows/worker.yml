@@ -1,0 +1,27 @@
+name: Worker CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/worker/**'
+      - 'libs/**'
+      - '.github/workflows/worker.yml'
+  pull_request:
+    paths:
+      - 'services/worker/**'
+      - 'libs/**'
+      - '.github/workflows/worker.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Test worker
+        run: |
+          cd services/worker
+          python -c "from task import run; assert run() == 'worker ok'"
