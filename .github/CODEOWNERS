@@ -1,0 +1,11 @@
+# Default owner for every file
+*                   @devopscourse-cbc
+
+# One owner per service (a team, in a company)
+/services/api/      @devopscourse-cbc
+/services/web/      @devopscourse-cbc
+/services/worker/   @devopscourse-cbc
+
+# Shared code and infrastructure
+/libs/              @devopscourse-cbc
+/infra/             @devopscourse-cbc
